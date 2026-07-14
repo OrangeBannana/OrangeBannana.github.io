@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethan Hess - Portfolio</title>
+    <link rel = "stylesheet" href = "../main.css">
+</head>
+<body>
+    <div class = "header">
+        <h1 class = "text title-text header-text"> <a class = "text title-text header-text" href = "../index.html">Ethan Hess</a> </h1>
+         <p class = "text header-text">2024-25 FIRST Robot</p>
+         <p class = "text header-text header-note">*For any team projects shown, all parts discussed were completely owned by myself unless otherwise noted.</p>
+         <p class = "text header-text header-note">*Any projects (or parts of projects) completed with AI are clearly stated.</p>
+    </div>
+
+    <div style="width: 70%; margin: 0 auto; text-align: left;">
+        <p class = "title title-text">Overview</p>
+        <p class = "body-text">
+            In 2024 I Co-Founded a FTC team (FIRST Tech Challenge) team with a longtime friend. The goal of the team was to allow us to explore novel ideas and mechanisms without the overhead of a school organized team. 
+            FTC is a program where the FIRST organization presents arbitrary robotics based challenges to students to complete and compete in head to head tournaments every year. 
+            This project will showcase a well defined criteria and goals phase of the engineering design process, testing & validation of experimental ideas, and strong system design skills. 
+            Due to external personal factors of both team members, evaluation of the final design is less than rigorous. The results of this project are shown in the performance of specific sub-systems, and mass option of 
+            innovative mechanisms by teams internationally. A overview of this specific seasons challenge is available HERE. No AI was used in this project at any point.
+        </p>
+
+        <p class = "title title-text">Problem Definition & Goals</p>
+        <p class = "body-text">
+            At season start, our first step was to quantify different approaches and stragies for the challenge. The first step of this process was a BVOA or weighted decision matrix. This narrowed our focus down to just the most important game tasks. 
+        </p>
+        <p>INSERT BVOA IMAGE</p>
+        <p class = "body-text">
+            We then used this to create a game simulation tool in a spreadsheet, where the inputs were estimated performance of ourselves and teammates, and outputs were an estimated score. 
+            To estimate our own performance we approximated what broad type of mechanism could be used to complete a task, and looked at our own past work to estimate how long each mechanisms would take to actuate or perform its own action.
+            This narrowed our strategy down to one where being able to adaptively switch between the 2 primary tasks was the best, even if it meant sacrificing being the best at any 1 task.
+        </p>
+        <p>INSERT GAME SIM IMAGE</p>
+        <p class = "body-text">
+            These final game simulations were used to set specific performance targets for each sub-system, and were the north start in the design phase.
+        </p>
+        <p class = "title title-text">Drivetrain System</p>
+        <p class = "body-text">
+            One of the experimental ideas I wanted to persue was the simplest, most compact drivetrain system possible. This was a single stage pinion reduction from the bare 59000 rpm output to a ~400 rpm wheel shaft. 
+            While this is the obvious solution, achieving this reduction in a single stage while maintaining reliability was a challenge constrained by low tooth count pinions requiring heavily undercut teeth. 
+            This made the main challenge sourcing a driving pinion gear (~7-9 teeth) that was accurately cut and strong enough to handle our loads.
+        </p>
+        <p>INSERT IMAGE OF TOOTH STRENGTH CALCULATIONS</p>
+        <p class = "body-text">
+            The above calculations were used as a sanity check on if a gear this small could even carry the required loads. 2 suppliers were tested for the gears on a mockup chassis before committing to a full design. 
+            Testing revealed that one of the suppliers had significant tolerance issues causing grinding even with accurate gear spacing. In addition, it was found that the large undercuts where sensitive to gear spacing 
+            on the level of ~0.05mm, so each of the 4 drive motors needed a custom adjusting spacer to achieve the correct gear mesh.
+        </p>
+        <p> IMAGE OF TEST CHASSIS & IMAGE OF SPACER WITH LOCATING FEATURED HIGHLIGHTED.</p>
+        <p class = "body-text">
+            Pictured below is the final drivetrain design. The final required drive ratio to meet the earlier defined requirement of 1.25 seconds to cross 4 feet and 2 seconds to cross ~6 feet were found using a DC motor drivetrain simulation tool 
+            and experimental torque curves for our motors.
+        </p>
+        <p> IMAGE OF ILITE CALCULATIONS AND FINAL CHASSIS DESIGN</p>
+        <p class = "body-text">
+            We were definitevly the first FTC team to use a single stage reduction drivetrain, and it has now been adopted by 20+ teams globally, including 4 of the top 10 teams in the world in 2026.
+        </p>
+        <p class = "title title-text">Linear Actuator + 2DOF Arm</p>
+        <p class = "title title-text">Software</p>
+    </div>
+</body>
+</html>

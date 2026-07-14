@@ -1,3 +1,10 @@
+:root {
+    --main-bg-color: rgb(255, 250, 245);
+    --main-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --main-font-color: white;
+    overscroll-behavior: none;
+  }
+
 *{
     color: black;
     margin: 0px;
@@ -9,20 +16,26 @@ button {
     margin: none;
 }
 
+body {
+    background-color: var(--main-bg-color);
+}
+
 .text {
     font-size: calc(.9dvh + 0.9dvw);
     text-align: center;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--main-font);
     text-decoration: none;
 }
 
 .small-text {
     font-size: calc(0.65dvh + 0.65dvw);
+    font-family: var(--main-font);
 }
 
 .title-text {
     font-size: calc(2dvh + 1dvw);
     font-weight: bold;
+    font-family: var(--main-font);
 }
 
 .flexyboxy {
@@ -35,7 +48,7 @@ button {
 }
 
 .flexyobjecty {
-    background-color: white;
+    background-color: var(--main-bg-color);
     width: 20dvw;
 }
 
@@ -60,16 +73,27 @@ button {
 }
 
 .header {
-    background-color: black;
+    background-color: rgb(0, 0, 0);
     padding: 1dvh;
+    border-radius: 0 0 .5dvw .5dvw;
 }
 
 .header-text {
-    color: white;
+    color: var(--main-font-color);
+}
+
+.header-note {
+    color: var(--main-font-color);
+    font-size: calc(.65dvh + 0.65dvw);
+}
+
+.footer-note {
+    color: black;
+    font-size: calc(.5dvh + 0.5dvw);
 }
 
 .current-projects {
-    width: 50%;
+    width: 75%;
     margin: auto;
 }
 
@@ -97,4 +121,19 @@ button {
         border-radius: .2cqw;
     }
 
+}
+
+.contents {
+    width: 70%;
+    margin: auto;
+
+}
+
+.content-text {
+    text-align: left;
+}
+
+.body-text {
+    font-size: calc(.9dvh + .9dvw);
+    font-family: var(--main-font);
 }

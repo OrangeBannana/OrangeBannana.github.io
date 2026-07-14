@@ -12,6 +12,62 @@
         <h1 class = "text title-text header-text"> <a class = "text title-text header-text" href = "index.html">Ethan Hess</a> </h1>
          <p class = "text header-text"> <a class = "text header-text" href = "https://www.linkedin.com/in/ethandhess/">LinkedIn</a> | hess.736@osu.edu</p>
     </div>
+
+    <div class="contents">
+            <p class = "text title-text content-text">Introduction:</p>
+            <p class = "small-text content-text">
+                Variable density lattice structures for AM are a powerful tool as they allow for strength increases in a part without necessarily requiring more print time or material.
+                This project started from pure curiosity as the idea of arranging FDM infill according to some sort of optimization scheme had always been interesting to me.
+                This project focuses specifically on trying to create a useful tool for turning ANSYS structural optimization data into a infill lattice for a part, and generating G-Code for the part.
+            </p>
+
+            <p class = "text title-text content-text">Research & Ideation:</p>
+            <p class = "small-text content-text">
+                The initial phase of ANSYS consisted of creating a framework to work in ANSYS mesh data in MATLAB and researching existing solutions to this problem, both academic and commercial.
+                Most relevant was 
+                <a class = "small-text content-text" href = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5354866">Variable Density Gyroid Lattice from Stiffness Optimized Structures</a>
+                by Isaac Wegner at Oregon State University. After meeting with Isaac, I got some more insight into how this technology actually applies to the AM industry and what makes it useful.
+                I learned that for FDM printing specifically, this kind of tool was not necessarily used in any final parts, but in simply creating prototypes as fast as possible, and that by
+                optimizing the infill lattice, prototypes of adequit strength could be produced faster. Among other objectives, this showed me that my tool needs to focus on adaptability and ease of use
+                over complicated optimization schemes to achieve perfection. Something that is reflected in startups offering a similar products such as 
+                <a class = "small-text content-text" href = "https://slicedog.com/">Slicedog</a>
+                . 
+        </p>
+
+        <p class = "text title-text content-text">MATLAB Tool:</p>
+        <p class = "small-text content-text">
+            Once I had clear objectives and a basic workflow, I started to impliment similar strategies to the aforementioned paper. The biggest challenge during development was computation time 
+            as the code which was most modular was not very efficient, so progress was a balance of implimentating new strategies and then optimization to make them quickly testable.
+            After an full initial implimentation was created, a test part from my previous robotics work was used to validate the outputs. As shown below, some areas show nice transitions where relative density is constant
+            while other show completaly unmanufactuable artifacts that are a symptom of the gyroid lattice function. I initially invesigated using other TPMS structures to achieve better results in the short term but none
+            were both simpler and well aligned with the constraints of additive manufacturing.
+        </p>
+
+        <p class = "text title-text content-text">Current Status:</p>
+        <p class = "small-text content-text">
+            As of now the project is blocked as I research and brainstorm potential solutions to the math artifacts with the generated lattices. The issue seems to come from steep gradients in relative density. This
+            issue was not well document in any of the research I came across as they used simple structures with large mesh elements. Even in the relatively simple geometries found in literature hints of this issue 
+            can be seen.
+        </p>
+
+        <p class = "small-text content-text">
+            Potential Solution 1: Limiting the change in relative density with respect to volume within the mesh to an acceptable amount for the gyroid function. This would potentially be the easiest solution 
+            but would limit the effectiveness
+        </p>
+
+        <p class = "small-text content-text">
+            Potential Solution 2: Switching to a variable cubic density infill. While cubic infill isnt nearly as isotopic (in a loose sense of the word) as gyroid infill, because it is defined by discrete cubes, 
+            it would be possible to next them infinitely within eachother down to the physical limitations of the printer. A version of this already exists in many consumer slicers where infill density is higher near walls.
+        </p>
+
+        <p class = "small-text content-text">
+            Potential Solution 3: Splitting the infill into zones. This would allow continous areas where the density gradient is acceptable to be printed with a continous lattice by identifying these regions and generating them sperately
+            and then later connecting them with some other specialized infill geometry meant specifically for this. This presents lots of challenges in identifying the correct zones to divide the volume into and how to connect them.
+        </p>
+
+
+
+    </div>
     
 </body>
 </html>
