@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethan Hess - Portfolio</title>
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
+    <link rel = "stylesheet" href = "../main.css">
+</head>
+<body>
+    <div class = "header">
+        <h1 class = "text title-text header-text"> <a class = "text title-text header-text home-link" href = "../index.html" aria-label = "Home">Ethan Hess <svg class = "home-icon" viewBox = "0 0 24 24" aria-hidden = "true"><path d = "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a> </h1>
+         <p class = "text header-text">Rope Driven Linear Actuator</p>
+    </div>
+
+    <!-- Goals -->
+    <div class = "section-banner">
+        <div class = "stat-columns">
+            <div>
+                <h3>Goals:</h3>
+                <ul>
+                    <li>- Eliminate need for spring tensioning and re-tensioning</li>
+                    <li>- Near 100% reliability</li>
+                    <li>- &lt; 13 mm width</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design development -->
+    <div class = "card-grid">
+
+        <div class = "info-card card-blue">
+            <div class = "info-card-tab">Brainstorming & Mockup</div>
+            <div class = "info-card-body">
+                <p>Early concepts were sketched and hand-calculated to size the rope routing, pulley geometry, and packaging within the 13 mm width envelope before committing to CAD.</p>
+                <div class = "img-row">
+                    <img src = "../project-images/LinAct-Sketch1.png" alt = "Concept sketches and hand calculations">
+                    <img src = "../project-images/LinAct-Sketch2.png" alt = "Detailed part sketches">
+                    <img src = "../project-images/LinAct-MockupSection.png" alt = "Section view CAD mockup">
+                </div>
+            </div>
+        </div>
+
+        <div class = "info-card card-pink">
+            <div class = "info-card-tab">Final Design</div>
+            <div class = "info-card-body">
+                <p>The final assembly routes a rope over a bearing-mounted pulley, replacing the traditional spring tensioner entirely and keeping the mechanism within the target width.</p>
+                <img src = "../project-images/LinAct-FinalDesign.png" alt = "Final design exploded view">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Prototyping & testing -->
+    <div class = "card-grid">
+
+        <div class = "info-card card-pink">
+            <div class = "info-card-tab">Rapid Prototyping</div>
+            <div class = "info-card-body">
+                <p>The mechanism was iterated across many FDM-printed revisions (V1.5 &rarr; V2.0), each refining tolerances, rope retention, and durability.</p>
+                <img src = "../project-images/LinAct-Prototypes.png" alt = "Printed prototype iterations V1.5 through V2.0">
+            </div>
+        </div>
+
+        <div class = "info-card card-green">
+            <div class = "info-card-tab">Automated Testing</div>
+            <div class = "info-card-body">
+                <p>A dedicated test rig cycled each revision automatically to measure reliability and characterize actuation, driving the design toward the near-100% reliability goal. In use during a robotics season the real reliability came out to 99.6%.</p>
+                <div class = "img-row">
+                    <img src = "../project-images/LinAct-TestRig.png" alt = "Automated test rig">
+                    <img src = "../project-images/LinAct-TestResults.png" alt = "Test results graph">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

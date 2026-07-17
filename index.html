@@ -4,15 +4,14 @@
     <meta charset = "UTF-8">
     <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
     <title>Ethan Hess - Portfolio</title>
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
     <link rel = "stylesheet" href = "./main.css">
 </head>
 <body>
 
     <div class = "header">
-        <h1 class = "text title-text header-text"> <a class = "text title-text header-text" href = "index.html">Ethan Hess</a> </h1>
+        <h1 class = "text title-text header-text"> <a class = "text title-text header-text home-link" href = "index.html" aria-label = "Home">Ethan Hess <svg class = "home-icon" viewBox = "0 0 24 24" aria-hidden = "true"><path d = "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a> </h1>
          <p class = "text header-text"> <a class = "text header-text" href = "https://www.linkedin.com/in/ethandhess/">LinkedIn</a> | hess.736@osu.edu</p>
-         <p class = "text header-text header-note">*For any team projects shown, all parts discussed were completely owned by myself unless otherwise noted.</p>
-         <p class = "text header-text header-note">*Any projects (or parts of projects) completed with AI are clearly stated.</p>
     </div>
 
     <div class = "projects">
@@ -20,14 +19,25 @@
         <h1 class = "text title-text" style = "padding-bottom: calc((2dvh + 1dvw) * 0.4)">Featured Projects</h1>
         <div class = "flexyboxy current-projects">
 
-            <div class = "flexyobjecty"> <a class = "text" href = ".\projects\latticegen.html">
-                <img src = ".\project-images\ScalarFieldVisualized.png" alt = "Gyroid Function Scalar Field" class = "projectphoto">
-                <p class = "text small-text">Variable density infill with ANSYS</p>
+            <div class = "flexyobjecty"> <a class = "text" href = ".\projects\WingMounts.html">
+                <img src = ".\project-images\RWSwan.png" alt = "Rear Wing Swan Neck" class = "projectphoto">
+                <p class = "text small-text">Rear & Front Wing Mount Optimization</p>
+                <div class = "tags">
+                    <span class = "tag tag-blue">SolidWorks</span>
+                    <span class = "tag tag-pink">ANSYS</span>
+                    <span class = "tag tag-green">Topology Optimization</span>
+                </div>
              </a> </div>
 
             <div class = "flexyobjecty"> <a class = "text" href = ".\projects\MM2425.html">
                 <img src = ".\project-images\MM2025StatesBot.jpg" alt = "2025 Ohio Championship Robot" class = "projectphoto" style = "object-position: 50% 80%;">
                 <p class = "text small-text">2024-25 FIRST Robot (OH State Record)</p>
+                <div class = "tags">
+                    <span class = "tag tag-blue">Design Process</span>
+                    <span class = "tag tag-pink">OnShape</span>
+                    <span class = "tag tag-green">Robotics</span>
+                    <span class = "tag tag-yellow">Software</span>
+                </div>
             </a> </div>
             
         </div>
@@ -38,38 +48,76 @@
             <div class = "flexyboxy past-projects">
 
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\latticegen.html">
-                    <img src = ".\project-images\RWSwan.png" alt = "Rear Wing Swan Neck" class = "projectphoto">
-                    <p class = "text small-text">Rear & Front Wing Mount Optimization</p>
+                    <img src = ".\project-images\ScalarFieldVisualized.png" alt = "Gyroid Function Scalar Field" class = "projectphoto">
+                    <p class = "text small-text">Variable density infill with ANSYS</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">Additive Mfg.</span>
+                        <span class = "tag tag-pink">MATLAB</span>
+                        <span class = "tag tag-green">ANSYS</span>
+                        <span class = "tag tag-yellow">Research</span>
+                    </div>
                 </a> </div>
 
-                <div class = "flexyobjecty"> <a class = "text" href = ".\projects\latticegen.html">
-                    <img src = ".\project-images\LatticeGenerator.jpg" alt = "Lattice Generator Preview" class = "projectphoto">
+                <div class = "flexyobjecty"> <a class = "text" href = ".\projects\STARPARSEC.html">
+                    <img src = ".\project-images\LatticeGenerator.jpg" alt = "STAR CCM+ Simulation Preview" class = "projectphoto">
                     <p class = "text small-text">STAR CCM+ PARSEC Automation</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">CFD (STAR CCM+)</span>
+                        <span class = "tag tag-green">MATLAB</span>
+                        <span class = "tag tag-pink">Automation</span>
+                    </div>
                 </a> </div>
-    
+
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\linactuator.html" >
                     <img src = ".\project-images\Insert.png" alt = "Slide Insert Exploded View" class = "projectphoto">
                     <p class = "text small-text">Rope Driven Linear Actuator</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">Onshape</span>
+                        <span class = "tag tag-pink">Testing</span>
+                        <span class = "tag tag-yellow">Additive Mfg.</span>
+                        <span class = "tag tag-green">Robotics</span>
+                    </div>
                 </a> </div>
 
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\swervetires.html">
                     <img src = ".\project-images\Wheel ASM.png" alt = "3D Printed Tread" class = "projectphoto">
                     <p class = "text small-text">3D Printed Tires</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">Onshape</span>
+                        <span class = "tag tag-pink">Additive Mfg.</span>
+                        <span class = "tag tag-green">Testing</span>
+                    </div>
                 </a> </div>
 
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\JR2324.html">
                     <img src = ".\project-images\JR2024WorldsBot.jpg" alt = "2024 World Championship Robot" class = "projectphoto">
                     <p class = "text small-text">2023-24 FIRST Robot (World Rank #4)</p>
+                    <div class = "tags">
+                        <span class = "tag tag-pink">Design Process</span>
+                        <span class = "tag tag-green">Team Project</span>
+                        <span class = "tag tag-yellow">Leadership</span>
+                    </div>
                 </a> </div>
 
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\battlebot.html">
-                    <img src = ".\project-images\Antweight.jpg" alt = "Lattice Generator Preview" class = "projectphoto">
+                    <img src = ".\project-images\Antweight.jpg" alt = "1lb Combat Robot" class = "projectphoto">
                     <p class = "text small-text"> 1lb Combat Robot</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">Onshape</span>
+                        <span class = "tag tag-pink">Electrical Systems</span>
+                        <span class = "tag tag-green">Manufacturing</span>
+                    </div>
                 </a> </div>
 
                 <div class = "flexyobjecty"> <a class = "text" href = ".\projects\JR2223.html">
-                    <img src = ".\project-images\JR2023WorldsBot.jpg" alt = "Lattice Generator Preview" class = "projectphoto">
+                    <img src = ".\project-images\JR2023WorldsBot.jpg" alt = "2022-23 FIRST Robot" class = "projectphoto">
                     <p class = "text small-text">2022-23 FIRST Robot (World Rank #14)</p>
+                    <div class = "tags">
+                        <span class = "tag tag-blue">Onshape</span>
+                        <span class = "tag tag-pink">Manufacturing</span>
+                        <span class = "tag tag-green">Team Project</span>
+                        <span class = "tag tag-green">Leadership</span>
+                    </div>
                 </a> </div>
 
                 
@@ -77,6 +125,5 @@
 
     </div>
 
-    <p class = "text header-text footer-note">*Portions of only the formatting of this website were created with AI assistance.</p>
 </body>
 </html>
