@@ -3,9 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Ethan Hess - Portfolio</title>
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
+    <link rel = "stylesheet" href = "../main.css">
 </head>
 <body>
-    
+    <div class = "header">
+        <h1 class = "text title-text header-text"> <a class = "text title-text header-text home-link" href = "../index.html" aria-label = "Home">Ethan Hess <svg class = "home-icon" viewBox = "0 0 24 24" aria-hidden = "true"><path d = "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a> </h1>
+         <p class = "text header-text">PARSEC Integration with STAR CCM+</p>
+    </div>
+
+    <!-- Overview + Requirements -->
+    <div class = "section-banner">
+        <div>
+            <h2>Overview</h2>
+        </div>
+        <div class = "stat-columns">
+            <div>
+                <h3>Requirements:</h3>
+                <ul>
+                    <li>- Workflow must support editing of PARSEC coefficients as design parameters</li>
+                    <li>- Workflow must be scalable to multi element airfoils/wing designs</li>
+                    <li>- Generated airfoils must have truncated and filleted trailing edges</li>
+                    <li>- Robust documentation for easy replication of workflow and use of tools</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-blue wide">
+            <div class = "info-card-tab">Goal</div>
+            <div class = "info-card-body">
+                <p>Create a workflow to generate 3D CAD models in STAR CCM+ from PARSEC coefficients. In its final state, single element airfoils are automatically generated and tested inside of STAR CCM+ after a Latin hypercube sampling (LHS) of the design space.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PARSEC Airfoil Generation -->
+    <div class = "section-banner">
+        <div>
+            <h2>PARSEC Airfoil Generation</h2>
+        </div>
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-green">
+            <div class = "info-card-tab">PARSEC Airfoil Definition</div>
+            <div class = "info-card-body">
+                <p>PARSEC is a method of defining an airfoil by its upper and lower curve using a polynomial that meets 11-12 geometric parameters.</p>
+                <img src = "../project-images/STARPARSEC-AirfoilDefinition.png" alt = "PARSEC airfoil geometric parameter definition">
+            </div>
+        </div>
+
+        <div class = "info-card card-yellow">
+            <div class = "info-card-tab">PARSEC Airfoil Creation</div>
+            <div class = "info-card-body">
+                <p>Solving the A x X = B system of equations for the X matrix gives the polynomial coefficients for each curve.</p>
+                <img src = "../project-images/STARPARSEC-Matrix.png" alt = "A x X = B system of equations for the PARSEC coefficients">
+            </div>
+        </div>
+
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-pink">
+            <div class = "info-card-tab">Solving the System</div>
+            <div class = "info-card-body">
+                <p>I use MATLAB to solve these equations as it is designed for these problems. I build the A and B matrix and ask MATLAB to solve for the X matrix.</p>
+                <img src = "../project-images/STARPARSEC-MatrixCode.png" alt = "MATLAB code building the A and B matrices and solving for X">
+            </div>
+        </div>
+
+        <div class = "info-card card-blue">
+            <div class = "info-card-tab">Polynomial Creation</div>
+            <div class = "info-card-body">
+                <p>I use symbolic functions in MATLAB to create the polynomials from the coefficients. Using symbolic equations allows me to easily update the polynomial and solve for specific points or derivatives.</p>
+                <img src = "../project-images/STARPARSEC-SymbolicCode.png" alt = "Symbolic upper and lower curve polynomials in MATLAB">
+            </div>
+        </div>
+
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-green">
+            <div class = "info-card-tab">Clip &amp; Fillet</div>
+            <div class = "info-card-body">
+                <p>Using my symbolic equations, I clip the end of the airfoil if needed, close the trailing edge, and symbolically solve for derivatives to apply a fillet. I combine this into 2 piecewise functions for the upper and lower curves.</p>
+                <img src = "../project-images/STARPARSEC-ClipFillet.png" alt = "Clipped and filleted airfoil upper and lower curves">
+            </div>
+        </div>
+
+        <div class = "info-card card-yellow">
+            <div class = "info-card-tab">Point Distribution</div>
+            <div class = "info-card-body">
+                <p>When creating a CSV of the airfoil to import into STAR I have to generate points along the surfaces. The distribution of these points is important as it will affect meshing and simulation. Points are distributed evenly along each curve.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Macro Generation & Execution -->
+    <div class = "section-banner">
+        <div>
+            <h2>STAR CCM+ Macro Generation &amp; Execution</h2>
+        </div>
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-pink">
+            <div class = "info-card-tab">Macro Template</div>
+            <div class = "info-card-body">
+                <p>Build a simulation in STAR CCM+ and record a sample macro that runs a whole simulation. Adjust the sample macro into a template to prepare for further adjustments, setting the parameters (AoA e.g.) into an unknown to prepare for data input.</p>
+            </div>
+        </div>
+
+        <div class = "info-card card-blue">
+            <div class = "info-card-tab">Execution</div>
+            <div class = "info-card-body">
+                <p>Use MATLAB to input the parameters needed into the macro, then use a cmd command to start the macro. Output the result CSV and wait for further integration and analysis.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Results -->
+    <div class = "section-banner">
+        <div>
+            <h2>Results</h2>
+        </div>
+    </div>
+    <div class = "card-grid">
+
+        <div class = "info-card card-green wide">
+            <div class = "info-card-tab">Final Workflow</div>
+            <div class = "info-card-body">
+                <p>Built a functional STAR-CCM+ Java macro to automatically import airfoil CSVs, generate geometry, and run simulations. Established MATLAB &rarr; STAR automation via system command call and verified the full execution pipeline.</p>
+                <img src = "../project-images/STARPARSEC-Results.png" alt = "Exported lift and drag coefficient CSVs across an angle of attack sweep">
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>

@@ -280,6 +280,10 @@ body {
     margin: 0 auto 2dvh auto;
 }
 
+.card-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .card-grid.cols-4 {
     grid-template-columns: repeat(4, 1fr);
 }
@@ -294,7 +298,7 @@ body {
 }
 
 @media (aspect-ratio <= 0.9) {
-    .card-grid, .card-grid.cols-4 {
+    .card-grid, .card-grid.cols-3, .card-grid.cols-4 {
         grid-template-columns: 1fr;
     }
 
@@ -334,6 +338,15 @@ body {
     margin-top: 1dvh;
 }
 
+.info-card-body a {
+    color: var(--text-dark);
+    text-decoration: underline;
+}
+
+.info-card-body a:hover {
+    opacity: 0.65;
+}
+
 .card-blue { --card-accent: var(--tag-blue); }
 .card-pink { --card-accent: var(--tag-pink); }
 .card-green { --card-accent: var(--tag-green); }
@@ -367,6 +380,15 @@ body {
 /* keep the wide feature image from becoming a giant banner */
 .info-card.wide .info-card-body img {
     max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* tall/portrait images: cap height instead of filling card width */
+.info-card-body img.img-tall {
+    width: auto;
+    max-width: 100%;
+    max-height: 38dvh;
     margin-left: auto;
     margin-right: auto;
 }
