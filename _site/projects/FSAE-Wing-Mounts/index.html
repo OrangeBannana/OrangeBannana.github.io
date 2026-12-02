@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>Monkey Mechanics</title>
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
+    <link rel = "stylesheet" href = "/main.css">
+    
+        <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async 
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+    
+</head>
+<body>
+    <div style="display: flex; align-items: center; width: 100%;">
+  
+    <h1 style="display: inline-flex; align-items: center; gap: 1rem; margin: 0;"> 
+      <img src="/_images/MonkeyMachina.png" style="height: 5rem;"> 
+      <a href="/about">Monkey Mechanics</a> 
+    </h1>
+  
+    <nav style="margin-left: auto; display: flex; gap: 1.5rem; font-size: 1.25rem;">
+      <a href="/projects">Projects</a>
+      <a href="/posts">Posts</a>
+      <a href="/photography">Photography</a>
+    </nav>
+  
+  </div>
+    <hr>
+    <h1 id="overview">Overview</h1>
+<p>This documents the design of the FB26 Formula Buckeye FW &amp;  RW swan necks. Most of the screenshots shown come from a design review presentation given for both components as part of approval for manufacturing.</p>
+
+<h1 id="targets--constraints">Targets &amp; Constraints</h1>
+<p>Before work began specific targets and constraints were set. Notably the material properties listed were compiled manually to create a linearized 7075-T6 aluminum material compatible with ANSYS topology optimization.</p>
+
+<p><img src="/_images/Targets-Constraints.png" style="width: 100%;" /></p>
+
+<h1 id="load-casing">Load Casing</h1>
+<p>Load scenarios were defined from the maximum aerodynamic loads each wing would experience, combined with inertial loading from low and high speed scenarios of cornering while braking and cornering while accelerating. 2 mounts were used for each wing so a scenario for the left and right mount was considered in each instance. This gave a total of 8 load scenarios for the rear wing mounts, and 16 load cases for the front wing mounts, which has a high and low mounting position.</p>
+
+<p><img src="/_images/InertialLoading.png" style="width: 100%;" /></p>
+
+<p>In a simplified case the rear wing loading scenarios can be represented by the equilibrium equations shown below (Vertical and horizontal loads only, no side loading for example purposes)</p>
+
+<p>$M_y = F_{xLE} \cdot P_{1z} + F_{xTE} \cdot P_{2z} + F_{zLE} \cdot P_{1x} + F_{zTE} \cdot P_{2x}$</p>
+
+<p>$F_x = F_{xLE} + F_{xTE}$</p>
+
+<p>$F_z = F_{zLE} + F_{zTE}$</p>
+
+<p>This system is not fully defined (even when properly expanded to loads in all 3 axes) and therefore we must find another way to solve it. This was done using the principle of least action, which requires finding the min norm solution to the system.</p>
+
+<p><img src="/_images/Pickups.png" style="width: 50%;" />
+<em>Working volume with pickup points shown</em></p>
+
+<p>The solution was found using MATLAB.
+<img src="/_images/PickupSolver.png" style="width: 100%;" />
+<em>Script by <a href="https://www.linkedin.com/in/sampatterson521/">Sam Patterson</a></em></p>
+
+<h1 id="optimization">Optimization</h1>
+<p>Because the compute time of multi-case topology optimization scales ~linearly with the number of cases used, the two most extreme and different in direction load cases were used as static structural optimization input in ANSYS.</p>
+
+<p><img src="/_images/ANSYSSetup.png" style="width: 100%;" />
+<em>Partial ANSYS Workbench Setup</em></p>
+
+<p>The initial results of each topology optimization are shown below.</p>
+
+<p><img src="/_images/RWNeck1.png" style="width: 50%;" />
+<img src="/_images/FWNeck1.png" style="width: 50%;" /></p>
+
+<p>Multiple rounds with slightly different optimization constraints were run in order to avoid solutions which had converged arbitrarily due to a large working volume and low constraints. Between each round of topology optimization the areas of the part which had formed similar shapes in multiple runs were set as the new exclude boundary for the next run.</p>
+
+<h1 id="validity">Validity</h1>
+<p>The a section of the methods used to justify the validity of the results for one mount are shown below.</p>
+
+<p><img src="/_images/ValidityJust1.png" style="width: 50%;" />
+<img src="/_images/ValidityJust2.png" style="width: 50%;" /></p>
+
+<h1 id="results">Results</h1>
+<p>Finals designs were tested again all of the respective 8 and 16 original load cases, and a linear eigen buckling analysis for each case</p>
+
+<p><img src="/_images/FWMarginTable.png" style="width: 50%;" />
+<em>Front Wing Swan Neck Final Design Margin Table</em>
+<img src="/_images/RWMarginTable.png" style="width: 50%;" />
+<em>Rear Wing Swan Neck Final Design Margin Table</em></p>
+
+<h4 id="rear-wing-swan-neck">Rear Wing Swan Neck</h4>
+<p><img src="/_images/RWSwanNeckCAD.png" style="width: 100%;" /></p>
+
+<h4 id="front-wing-swan-neck">Front Wing Swan Neck</h4>
+<p><img src="/_images/FWSwanNeckCAD.png" style="width: 100%;" /></p>
+
+<h4 id="fb26">FB26</h4>
+<p><img src="/_images/FB26.png" style="width: 100%;" /></p>
+
+</body>
